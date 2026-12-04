@@ -3,16 +3,16 @@
 | Campo | Valor |
 |---|---|
 | Documento | SDD-001 |
-| Versión | 0.9.9 |
+| Versión | 0.9.10 |
 | Estado | Integración E2E repetida el 2026-12-04 contra Supabase real y RTX 3070 (29/29); código y PDF iniciales publicados en GitHub; informe local actualizado con URL/commit, firmas y publicación de esta revisión pendientes; uso en teléfono físico fotografiado sin registro de IP; APK recompilada sin recorrido manual; falta entrega en AVAC |
 | Última actualización | 2026-12-04 |
 | Proyecto | UPSGlam · Plataforma móvil de imágenes con procesamiento paralelo en GPU |
 | Fuente de requisitos | `guia/Proyecto_interciclo.html` |
-| Responsable de mantenimiento | Todo integrante o agente que modifique el sistema |
+| Responsable de mantenimiento | Equipo del proyecto |
 
 ## 1. Propósito
 
-Este SDD describe la arquitectura actual y objetivo de UPSGlam Comunidades. Es un documento vivo y obligatorio. Debe actualizarse junto con cualquier cambio relevante según la política de `AGENTS.md`.
+Este SDD describe la arquitectura actual y objetivo de UPSGlam Comunidades. Se actualiza junto con cualquier cambio relevante del sistema.
 
 UPSGlam permite que usuarios autenticados se unan a comunidades, carguen imágenes, apliquen uno de seis efectos ejecutados mediante PyCUDA, consulten el resultado, lo publiquen y participen mediante likes y comentarios.
 
@@ -881,7 +881,7 @@ hilos = producto de bloque y grid y 404 para otro usuario (aislamiento).
 | RLS incorrecto | Exposición o pérdida de datos | Pruebas positivas/negativas con dos usuarios. |
 | APK con URL incorrecta | Demostración fallida | Configuración visible y prueba en la misma red. |
 | Confundir tiempo HTTP con GPU | Análisis inválido | Eventos CUDA y métricas separadas. |
-| SDD desactualizado | Decisiones y defensa inconsistentes | Política obligatoria en `AGENTS.md` y revisión por tarea. |
+| SDD desactualizado | Decisiones y defensa inconsistentes | Revisión y actualización del SDD en cada cambio relevante. |
 
 ## 25. Decisiones cerradas y aspectos por validar
 
@@ -927,3 +927,4 @@ usuarios en Supabase.
 | 0.9.7 | 2026-12-04 | Habilita en Git solo los PDF de entrega del informe (21 páginas) y la presentación (17 páginas); conserva fuera el DOCX, fuentes, figuras intermedias, plantilla y fotos originales. README e índice de evidencias enlazan los PDF. El informe local todavía muestra URL/commit pendientes y firmas vacías; debe actualizarse antes de publicarlo. |
 | 0.9.8 | 2026-12-04 | Al preparar la nueva carpeta Git se detectó que `android/.gitignore` excluía los tres archivos del Gradle Wrapper. Se incluyen para compilar Android desde un clon limpio y se fijan finales de línea en `.gitattributes`. Se recuperan en la carpeta local `.env`, cuentas de prueba y entregables auxiliares desde el proyecto original; permanecen ignorados por Git salvo los PDF de entrega, aún pendientes de firmas y URL/commit. |
 | 0.9.9 | 2026-12-04 | Confirma publicación de `main` en GitHub en `38de8c41429405c0583519da06b8aae3efcc0b88` y ambos PDF iniciales. Regenera el informe local con URL y commit del código; conserva 21 páginas mediante una redacción más breve en la sección de acceso. Verifica que las dos firmas siguen vacías. La revisión local del PDF aún requiere publicación, firmas y entrega en AVAC. |
+| 0.9.10 | 2026-12-04 | Ajusta la documentación de entrega: las instrucciones operativas quedan solo en la copia local; README y SDD no las enlazan. Regenera el informe sin la declaración editorial de herramientas utilizadas. Sin cambios del sistema ni de sus evidencias técnicas. |

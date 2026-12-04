@@ -32,7 +32,6 @@ código en la copia local; faltan las firmas y publicar esta actualización. Los
 ## Documentación
 
 - [`COMANDOS.md`](COMANDOS.md): comandos de uso diario en Windows (PowerShell).
-- [`AGENTS.md`](AGENTS.md): reglas y lista maestra de cumplimiento de la guía.
 - [`guia/Proyecto_interciclo.html`](guia/Proyecto_interciclo.html): consigna académica sin metadatos de sesión de AVAC.
 - [`docs/SDD.md`](docs/SDD.md): arquitectura, decisiones, trazabilidad y registro de cambios.
 - [`docs/API.md`](docs/API.md): endpoints, campos, respuestas y errores.

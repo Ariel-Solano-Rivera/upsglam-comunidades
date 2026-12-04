@@ -85,3 +85,6 @@ validation/__pycache__/
 /guia/Proyecto_interciclo.original.local.html
 
 /Cp_Proyecto_interciclo/
+
+# Instrucciones operativas locales; no forman parte de la entrega.
+/AGENTS.md
