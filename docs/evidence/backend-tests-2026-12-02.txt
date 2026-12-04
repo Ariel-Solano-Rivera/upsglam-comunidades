@@ -1,0 +1,46 @@
+﻿# EV-BE-01 — pruebas JUnit del backend WebFlux (Gradle 8.14.3, Java 21) dentro de docker build
+# Comando: docker build -f backend/Dockerfile -t upsglam/backend:1.0.0 .
+# Fecha: 2026-12-02T16:52:32.7828636-05:00
+
+ec.edu.ups.upsglam.infrastructure.GpuClientTest: 2 pruebas, 0 fallos, 0 errores, 0 omitidas
+ec.edu.ups.upsglam.processing.FilterCatalogTest: 5 pruebas, 0 fallos, 0 errores, 0 omitidas
+ec.edu.ups.upsglam.processing.PreviewServiceTest: 6 pruebas, 0 fallos, 0 errores, 0 omitidas
+ec.edu.ups.upsglam.social.CommunityAdminServiceTest: 9 pruebas, 0 fallos, 0 errores, 0 omitidas
+ec.edu.ups.upsglam.social.PhotoServiceTest: 1 pruebas, 0 fallos, 0 errores, 0 omitidas
+ec.edu.ups.upsglam.social.SocialServiceTest: 6 pruebas, 0 fallos, 0 errores, 0 omitidas
+ec.edu.ups.upsglam.web.CurrentUserTest: 2 pruebas, 0 fallos, 0 errores, 0 omitidas
+
+Casos:
+- GpuClientTest :: sendsTheImageAsAFilePartWithFilename()
+- GpuClientTest :: downloadsResultsLargerThanTheDefaultWebClientBuffer()
+- FilterCatalogTest :: appliesInstitutionalEffectDefault()
+- FilterCatalogTest :: exposesTheSixRequiredFiltersAndValdok()
+- FilterCatalogTest :: rejectsFractionalOrBooleanRadiusInsteadOfTruncatingIt()
+- FilterCatalogTest :: rejectsUnknownFilterAndOutOfRangeIntensity()
+- FilterCatalogTest :: rejectsUnknownParameter()
+- PreviewServiceTest :: rejectsFilesWhoseSignatureIsNotAnImage()
+- PreviewServiceTest :: rejectsGuestsUnlessExplicitlyEnabled()
+- PreviewServiceTest :: propagatesGpuFailureInsteadOfReturningAnImage()
+- PreviewServiceTest :: rejectsFilesOverTheConfiguredLimit()
+- PreviewServiceTest :: waitsForTheGpuAndReturnsItsImageAndMetrics()
+- PreviewServiceTest :: reportsAMissingFaceAsAnInputError()
+- CommunityAdminServiceTest :: nobodyCanRemoveTheOwner()
+- CommunityAdminServiceTest :: adminCannotDeleteGroup()
+- CommunityAdminServiceTest :: rejectsBlankPaddedName()
+- CommunityAdminServiceTest :: commonMemberCannotEditGroup()
+- CommunityAdminServiceTest :: createsGroupWithoutApprovalAndReturnsCreatorAsOwner()
+- CommunityAdminServiceTest :: slugAlwaysSatisfiesDatabaseCheck()
+- CommunityAdminServiceTest :: ownerPromotesMember()
+- CommunityAdminServiceTest :: repeatedNameGetsAnotherSlug()
+- CommunityAdminServiceTest :: adminCannotRemoveAnotherAdmin()
+- PhotoServiceTest :: onlyFilesInsideTheOwnFolderCanBeDiscarded()
+- SocialServiceTest :: ownerCannotLeaveOwnGroup()
+- SocialServiceTest :: joiningAgainKeepsOwnerRole()
+- SocialServiceTest :: cannotSelfJoinPrivateCommunity()
+- SocialServiceTest :: allowsPrivateCommunityToActiveMember()
+- SocialServiceTest :: hidesPrivateCommunitiesFromNonMembersEvenWithServiceRoleClient()
+- SocialServiceTest :: rejectsReadingCommentsFromPrivatePostForNonMember()
+- CurrentUserTest :: missingOrMalformedSubjectIsUnauthorizedNotAServerError()
+- CurrentUserTest :: userComesFromTheTokenSubject()
+
+Total: 31 pruebas

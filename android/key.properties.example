@@ -1,0 +1,6 @@
+# Copie este archivo como android/key.properties y sustituya los valores localmente.
+# storeFile se resuelve desde la carpeta android/.
+storePassword=CAMBIAR
+keyPassword=CAMBIAR
+keyAlias=upsglam
+storeFile=../secrets/upsglam-release.jks

@@ -1,0 +1,568 @@
+{
+  "inicio": "2026-12-04T20:25:13.070713+00:00",
+  "fin": "2026-12-04T20:27:12.291689+00:00",
+  "api": "http://host.docker.internal:8080/api/v1",
+  "aprobados": 29,
+  "fallidos": 0,
+  "casos": [
+    {
+      "id": "F-00",
+      "titulo": "Autenticación Supabase y perfil",
+      "entrada": "Cuentas A y B (Supabase Auth)",
+      "pasos": [
+        "Iniciar sesión con correo/contraseña",
+        "GET /me con el JWT",
+        "GET /me sin JWT y con JWT falso"
+      ],
+      "esperado": "Perfil propio para cada usuario; 401 AUTH_REQUIRED sin sesión",
+      "obtenido": "/me A=200, B=200; sin token=401, token falso=401",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "usuarioA": "a08803d9-34d7-49fe-93e9-72c75c4ea225",
+        "usuarioB": "ae2865b5-ad96-4927-9d0d-60d6a89fa029"
+      }
+    },
+    {
+      "id": "F-01-mean",
+      "titulo": "Filtro mean: entrada pequeña conocida",
+      "entrada": "PNG 20x12 de bajo contraste (100..140, semilla 7), parámetros {'radius': 2}",
+      "pasos": [
+        "POST /processing-requests",
+        "Sondeo hasta estado terminal",
+        "Descarga del PNG por URL firmada",
+        "Comparación con la referencia numpy antes del recorte"
+      ],
+      "esperado": "succeeded; |GPU − referencia| ≤ 1 en todos los píxeles; referencia dentro de [0,255]",
+      "obtenido": "diferencia máx 0; referencia en rango=True; 20x12, bloque 16x16x1, grid 2x1x1, hilos 512, kernel 2.8006 ms",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "requestId": "937b9a7a-b87e-4815-8f64-70ddc9e17f54",
+        "sha256": "132f0bfaf48f5b9dcf862cdb7d0577874d214f1899d97e7a5f7c676b8b1dd8b9",
+        "referencia_min": 108.0,
+        "referencia_max": 125.0
+      }
+    },
+    {
+      "id": "F-01-sharpen",
+      "titulo": "Filtro sharpen: entrada pequeña conocida",
+      "entrada": "PNG 20x12 de bajo contraste (100..140, semilla 7), parámetros {'intensity': 0.5}",
+      "pasos": [
+        "POST /processing-requests",
+        "Sondeo hasta estado terminal",
+        "Descarga del PNG por URL firmada",
+        "Comparación con la referencia numpy antes del recorte"
+      ],
+      "esperado": "succeeded; |GPU − referencia| ≤ 1 en todos los píxeles; referencia dentro de [0,255]",
+      "obtenido": "diferencia máx 0; referencia en rango=True; 20x12, bloque 16x16x1, grid 2x1x1, hilos 512, kernel 0.2212 ms",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "requestId": "053a1457-e496-4d56-947d-922eb09c89f6",
+        "sha256": "07a9db1f745f106f98f28dc5093460b782b3fb5e8a39fa9374fa8ae1b08eccfe",
+        "referencia_min": 44.0,
+        "referencia_max": 197.0
+      }
+    },
+    {
+      "id": "F-01-laplacian",
+      "titulo": "Filtro laplacian: entrada pequeña conocida",
+      "entrada": "PNG 20x12 de bajo contraste (100..140, semilla 7), parámetros {'intensity': 1.0}",
+      "pasos": [
+        "POST /processing-requests",
+        "Sondeo hasta estado terminal",
+        "Descarga del PNG por URL firmada",
+        "Comparación con la referencia numpy antes del recorte"
+      ],
+      "esperado": "succeeded; |GPU − referencia| ≤ 1 en todos los píxeles; referencia dentro de [0,255]",
+      "obtenido": "diferencia máx 0; referencia en rango=True; 20x12, bloque 16x16x1, grid 2x1x1, hilos 512, kernel 0.1249 ms",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "requestId": "552006f1-db93-4af3-bd8d-3a87b1361832",
+        "sha256": "28eb1615f122f6c367fb03184853fd4cdcd9a26f79a88c9a7b93b2e1ca770d26",
+        "referencia_min": 0.0,
+        "referencia_max": 119.0
+      }
+    },
+    {
+      "id": "F-01-thermal",
+      "titulo": "Filtro thermal: entrada pequeña conocida",
+      "entrada": "PNG 20x12 de bajo contraste (100..140, semilla 7), parámetros {'intensity': 0.8}",
+      "pasos": [
+        "POST /processing-requests",
+        "Sondeo hasta estado terminal",
+        "Descarga del PNG por URL firmada",
+        "Comparación con la referencia numpy antes del recorte"
+      ],
+      "esperado": "succeeded; |GPU − referencia| ≤ 1 en todos los píxeles; referencia dentro de [0,255]",
+      "obtenido": "diferencia máx 0; referencia en rango=True; 20x12, bloque 16x16x1, grid 2x1x1, hilos 512, kernel 0.1137 ms",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "requestId": "70eba20f-e91a-4ebf-ab55-d1a479839d7a",
+        "sha256": "48819a0f85cb8f7d07dea018ced0f27601bafd39c7e7402c651bf27c87a34c9a",
+        "referencia_min": 40.599998474121094,
+        "referencia_max": 232.0
+      }
+    },
+    {
+      "id": "F-01-duotone",
+      "titulo": "Filtro duotone: entrada pequeña conocida",
+      "entrada": "PNG 20x12 de bajo contraste (100..140, semilla 7), parámetros {'intensity': 0.7, 'lowColor': '#001F54', 'highColor': '#FFC629'}",
+      "pasos": [
+        "POST /processing-requests",
+        "Sondeo hasta estado terminal",
+        "Descarga del PNG por URL firmada",
+        "Comparación con la referencia numpy antes del recorte"
+      ],
+      "esperado": "succeeded; |GPU − referencia| ≤ 1 en todos los píxeles; referencia dentro de [0,255]",
+      "obtenido": "diferencia máx 0; referencia en rango=True; 20x12, bloque 16x16x1, grid 2x1x1, hilos 512, kernel 0.2243 ms",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "requestId": "41fab893-1770-451f-861e-f5e4aa4140fd",
+        "sha256": "549860b8f448d6d3d428ee0843a30d788ab369ca801474b0c406178a0680e08f",
+        "referencia_min": 72.85953521728516,
+        "referencia_max": 136.20343017578125
+      }
+    },
+    {
+      "id": "F-01-ups_prism",
+      "titulo": "Filtro ups_prism: entrada pequeña conocida",
+      "entrada": "PNG 20x12 de bajo contraste (100..140, semilla 7), parámetros {'intensity': 0.75}",
+      "pasos": [
+        "POST /processing-requests",
+        "Sondeo hasta estado terminal",
+        "Descarga del PNG por URL firmada",
+        "Comparación con la referencia numpy antes del recorte"
+      ],
+      "esperado": "succeeded; |GPU − referencia| ≤ 1 en todos los píxeles; referencia dentro de [0,255]",
+      "obtenido": "diferencia máx 0; referencia en rango=True; 20x12, bloque 16x16x1, grid 2x1x1, hilos 512, kernel 0.2222 ms",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "requestId": "71f141d2-d5da-44ae-a4c4-960e87a9da08",
+        "sha256": "0c64f00eb54e6b3b81bfb53de13df98402e06815020a1bf725f42b55ef9f73ad",
+        "referencia_min": 25.0,
+        "referencia_max": 226.0
+      }
+    },
+    {
+      "id": "F-02-mean",
+      "titulo": "Filtro mean: imagen representativa",
+      "entrada": "logo/logo.png convertido a RGB 1024x1024, parámetros {'radius': 2}",
+      "pasos": [
+        "Procesar por la API",
+        "Descargar resultado",
+        "Comparar con la referencia numpy recortada"
+      ],
+      "esperado": "succeeded; diferencia ≤ 1; métricas coherentes con el tamaño",
+      "obtenido": "diferencia máx 0; 1024x1024, bloque 16x16x1, grid 64x64x1, hilos 1048576, kernel 0.8510 ms",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "requestId": "c3e60242-263a-42bc-a51d-7bd84abfca7d",
+        "miniatura": "docs/evidence/e2e/img/representativa_mean.png"
+      }
+    },
+    {
+      "id": "F-02-sharpen",
+      "titulo": "Filtro sharpen: imagen representativa",
+      "entrada": "logo/logo.png convertido a RGB 1024x1024, parámetros {'intensity': 0.5}",
+      "pasos": [
+        "Procesar por la API",
+        "Descargar resultado",
+        "Comparar con la referencia numpy recortada"
+      ],
+      "esperado": "succeeded; diferencia ≤ 1; métricas coherentes con el tamaño",
+      "obtenido": "diferencia máx 0; 1024x1024, bloque 16x16x1, grid 64x64x1, hilos 1048576, kernel 4.7088 ms",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "requestId": "ba33140c-320c-422c-899c-e48e60030e1f",
+        "miniatura": "docs/evidence/e2e/img/representativa_sharpen.png"
+      }
+    },
+    {
+      "id": "F-02-laplacian",
+      "titulo": "Filtro laplacian: imagen representativa",
+      "entrada": "logo/logo.png convertido a RGB 1024x1024, parámetros {'intensity': 1.0}",
+      "pasos": [
+        "Procesar por la API",
+        "Descargar resultado",
+        "Comparar con la referencia numpy recortada"
+      ],
+      "esperado": "succeeded; diferencia ≤ 1; métricas coherentes con el tamaño",
+      "obtenido": "diferencia máx 0; 1024x1024, bloque 16x16x1, grid 64x64x1, hilos 1048576, kernel 0.1661 ms",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "requestId": "adc8dd87-45a5-4f07-a2fa-10bda58d732e",
+        "miniatura": "docs/evidence/e2e/img/representativa_laplacian.png"
+      }
+    },
+    {
+      "id": "F-02-thermal",
+      "titulo": "Filtro thermal: imagen representativa",
+      "entrada": "logo/logo.png convertido a RGB 1024x1024, parámetros {'intensity': 0.8}",
+      "pasos": [
+        "Procesar por la API",
+        "Descargar resultado",
+        "Comparar con la referencia numpy recortada"
+      ],
+      "esperado": "succeeded; diferencia ≤ 1; métricas coherentes con el tamaño",
+      "obtenido": "diferencia máx 1; 1024x1024, bloque 16x16x1, grid 64x64x1, hilos 1048576, kernel 0.5777 ms",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "requestId": "f1b3d6af-17c9-4d8d-a8c2-5ad37f7a0de1",
+        "miniatura": "docs/evidence/e2e/img/representativa_thermal.png"
+      }
+    },
+    {
+      "id": "F-02-duotone",
+      "titulo": "Filtro duotone: imagen representativa",
+      "entrada": "logo/logo.png convertido a RGB 1024x1024, parámetros {'intensity': 0.7, 'lowColor': '#001F54', 'highColor': '#FFC629'}",
+      "pasos": [
+        "Procesar por la API",
+        "Descargar resultado",
+        "Comparar con la referencia numpy recortada"
+      ],
+      "esperado": "succeeded; diferencia ≤ 1; métricas coherentes con el tamaño",
+      "obtenido": "diferencia máx 1; 1024x1024, bloque 16x16x1, grid 64x64x1, hilos 1048576, kernel 1.9444 ms",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "requestId": "5e565208-0771-487b-bbf5-0fb333d3c265",
+        "miniatura": "docs/evidence/e2e/img/representativa_duotone.png"
+      }
+    },
+    {
+      "id": "F-02-ups_prism",
+      "titulo": "Filtro ups_prism: imagen representativa",
+      "entrada": "logo/logo.png convertido a RGB 1024x1024, parámetros {'intensity': 0.75}",
+      "pasos": [
+        "Procesar por la API",
+        "Descargar resultado",
+        "Comparar con la referencia numpy recortada"
+      ],
+      "esperado": "succeeded; diferencia ≤ 1; métricas coherentes con el tamaño",
+      "obtenido": "diferencia máx 0; 1024x1024, bloque 16x16x1, grid 64x64x1, hilos 1048576, kernel 16.1510 ms",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "requestId": "6a5a8092-583d-4d6e-a2b1-7b7c3469e099",
+        "miniatura": "docs/evidence/e2e/img/representativa_ups_prism.png"
+      }
+    },
+    {
+      "id": "F-03",
+      "titulo": "Efecto UPS: región afectada y regla de mezcla",
+      "entrada": "Resultado UPS Prisma de la imagen representativa (a=0.75)",
+      "pasos": [
+        "Calcular banda=max(2,min(w,h)/20) y filete=max(1,banda/3)",
+        "Verificar marco azul, filete dorado e interior con franjas",
+        "Comprobar salida = entrada·(1−a) + color·a por región"
+      ],
+      "esperado": "Cada región coincide con la regla (tolerancia 1)",
+      "obtenido": "banda 51px, filete 17px; marco=12.8% de píxeles, interior=81.1%; diferencias marco=0, filete=0, interior=0",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "requestId": "6a5a8092-583d-4d6e-a2b1-7b7c3469e099"
+      }
+    },
+    {
+      "id": "F-04",
+      "titulo": "Historial y métricas persistidas",
+      "entrada": "Solicitudes creadas por A en F-01/F-02",
+      "pasos": [
+        "GET /processing-requests (A)",
+        "Consultar processing_requests y gpu_metrics en Supabase",
+        "Comparar usuario, filtro, rutas, estado y métricas"
+      ],
+      "esperado": "Cada requestId de A figura en su historial con filtro/estado/URLs y su fila gpu_metrics coincide",
+      "obtenido": "12 solicitudes revisadas; 0 inconsistencias",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "inconsistencias": []
+      }
+    },
+    {
+      "id": "F-05a",
+      "titulo": "Archivo no válido",
+      "entrada": "Texto plano con extensión .png",
+      "pasos": [
+        "POST /processing-requests con la entrada inválida"
+      ],
+      "esperado": "Rechazo controlado con código INVALID_FILE y servicio disponible",
+      "obtenido": "HTTP 422 INVALID_FILE",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "http": 422,
+        "codigo": "INVALID_FILE"
+      }
+    },
+    {
+      "id": "F-05b",
+      "titulo": "Imagen que supera el límite de tamaño",
+      "entrada": "11 MiB (límite 10 MiB)",
+      "pasos": [
+        "POST /processing-requests con la entrada inválida"
+      ],
+      "esperado": "Rechazo controlado con código IMAGE_TOO_LARGE y servicio disponible",
+      "obtenido": "HTTP 413 IMAGE_TOO_LARGE",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "http": 413,
+        "codigo": "IMAGE_TOO_LARGE"
+      }
+    },
+    {
+      "id": "F-05c",
+      "titulo": "Filtro desconocido",
+      "entrada": "filter=sepia",
+      "pasos": [
+        "POST /processing-requests con la entrada inválida"
+      ],
+      "esperado": "Rechazo controlado con código INVALID_FILTER y servicio disponible",
+      "obtenido": "HTTP 422 INVALID_FILTER",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "http": 422,
+        "codigo": "INVALID_FILTER"
+      }
+    },
+    {
+      "id": "F-05d",
+      "titulo": "Parámetros no permitidos",
+      "entrada": "mean radius=1.5; sharpen intensity=9",
+      "pasos": [
+        "POST /processing-requests con la entrada inválida"
+      ],
+      "esperado": "Rechazo controlado con código INVALID_FILTER_PARAMETERS y servicio disponible",
+      "obtenido": "HTTP 422 INVALID_FILTER_PARAMETERS",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "http": 422,
+        "codigo": "INVALID_FILTER_PARAMETERS"
+      }
+    },
+    {
+      "id": "F-05e",
+      "titulo": "Parámetro fuera de rango",
+      "entrada": "sharpen intensity=9",
+      "pasos": [
+        "POST /processing-requests con la entrada inválida"
+      ],
+      "esperado": "Rechazo controlado con código INVALID_FILTER_PARAMETERS y servicio disponible",
+      "obtenido": "HTTP 422 INVALID_FILTER_PARAMETERS",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "http": 422,
+        "codigo": "INVALID_FILTER_PARAMETERS"
+      }
+    },
+    {
+      "id": "F-05f",
+      "titulo": "Imagen sobre límite de dimensiones",
+      "entrada": "PNG 5000x8 (límite 4096x4096)",
+      "pasos": [
+        "POST /processing-requests",
+        "Sondeo del estado"
+      ],
+      "esperado": "Rechazo IMAGE_TOO_LARGE sin lanzar kernel ni inventar métricas",
+      "obtenido": "HTTP 422 IMAGE_TOO_LARGE",
+      "resultado": "APROBADO",
+      "evidencia": {}
+    },
+    {
+      "id": "F-06",
+      "titulo": "Continuidad tras entradas inválidas",
+      "entrada": "PNG 20x12 válido, ups_prism 0.75",
+      "pasos": [
+        "Procesar una solicitud válida inmediatamente después de F-05"
+      ],
+      "esperado": "succeeded: el servicio sigue atendiendo",
+      "obtenido": "succeeded",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "requestId": "94953afd-9e2f-4e22-82af-b4f84a74980f"
+      }
+    },
+    {
+      "id": "F-07",
+      "titulo": "Fallo provocado y recuperación",
+      "entrada": "Valdok sobre una imagen sin rostros; luego media válida",
+      "pasos": [
+        "Procesar valdok sin rostro",
+        "Verificar failed NO_FACE_DETECTED y métricas nulas",
+        "Reintentar por /retry (nuevo requestId)",
+        "Procesar una solicitud válida"
+      ],
+      "esperado": "El fallo queda registrado sin métricas inventadas; el reintento crea otro requestId; la siguiente solicitud válida termina succeeded",
+      "obtenido": "fallida=failed/NO_FACE_DETECTED métricas=None; reintento HTTP 202 nuevo id=True; siguiente=succeeded",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "fallida": "569a70ce-6b67-4343-83ab-a21a57baa0e2",
+        "reintento": "0e9ec055-57f5-4fb1-95d9-f2da7398ea87",
+        "valida": "1788d2f0-32f4-4fa4-a6dd-e77db8ae54e1"
+      }
+    },
+    {
+      "id": "F-08",
+      "titulo": "Aislamiento con solicitudes simultáneas",
+      "entrada": "A: PNG 48x40 media r=2; B: PNG 40x56 UPS 0.9; 3 c/u",
+      "pasos": [
+        "Enviar las 6 solicitudes en paralelo desde dos sesiones",
+        "Esperar y descargar cada resultado",
+        "Comparar cada resultado con la referencia de su propia imagen",
+        "Intentar leer la solicitud del otro usuario"
+      ],
+      "esperado": "Cada usuario recibe su propio resultado; acceso cruzado 404",
+      "obtenido": "6/6 resultados correctos; lecturas cruzadas B→A=[404, 404, 404]",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "requestIds": [
+          "684258c3-0be1-402a-8ecc-91201e54d810",
+          "edc5770d-d29b-41f2-be59-e0e8a8ac83b6",
+          "d14b1a29-4de9-4ab9-92fe-1443efc06770",
+          "814d34f1-11df-49c8-9e5c-fe276f8cef23",
+          "a9782ffc-de2d-4dcd-a32e-7e8c09e0d7dc",
+          "d720a366-906d-4d31-86aa-e020014af474"
+        ],
+        "problemas": []
+      }
+    },
+    {
+      "id": "F-09",
+      "titulo": "Publicar resultado y consultar el feed",
+      "entrada": "Resultado UPS de A; comunidad pública de prueba",
+      "pasos": [
+        "A crea o reutiliza la comunidad pública",
+        "B se une",
+        "A publica su resultado",
+        "B consulta /feed"
+      ],
+      "esperado": "La publicación aparece en el feed de B con la imagen procesada y el autor A",
+      "obtenido": "unirse HTTP 201; post HTTP 201; visible en feed de B=True",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "post": "ae5f8d71-023b-4c54-873b-48afb7b792af",
+        "comunidad": "df7fc5ca-dc2f-4843-833a-0760e9c18c2a",
+        "requestId": "97c04ca4-ee07-493b-b634-fe0ee5ecebd4",
+        "campos_feed": [
+          "author_avatar_path",
+          "author_avatar_url",
+          "author_display_name",
+          "author_id",
+          "author_username",
+          "caption",
+          "comments_count",
+          "community_id",
+          "community_name",
+          "community_slug",
+          "community_visibility",
+          "filter_code",
+          "id",
+          "image_url",
+          "is_liked",
+          "likes_count",
+          "processing_request_id",
+          "published_at",
+          "result_path",
+          "updated_at"
+        ]
+      }
+    },
+    {
+      "id": "F-10",
+      "titulo": "Likes y comentarios entre dos sesiones",
+      "entrada": "Post de A del caso F-09",
+      "pasos": [
+        "B da like dos veces",
+        "B comenta",
+        "A consulta el feed y los comentarios"
+      ],
+      "esperado": "likes_count=1 (like único por usuario); A ve el comentario de B",
+      "obtenido": "likes HTTP 201/201; likes_count=1; comentarios=2",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "post": "ae5f8d71-023b-4c54-873b-48afb7b792af"
+      }
+    },
+    {
+      "id": "F-11",
+      "titulo": "Permisos sobre publicaciones, comentarios y solicitudes",
+      "entrada": "Post, comentario y solicitudes de A; sesión de B",
+      "pasos": [
+        "B intenta editar y eliminar el post de A",
+        "B intenta borrar el comentario de A",
+        "B intenta leer y reintentar una solicitud de A",
+        "A edita su propio post"
+      ],
+      "esperado": "B recibe 403/404 en todo; A puede editar su post",
+      "obtenido": "B: {'editar post ajeno': 404, 'eliminar post ajeno': 403, 'borrar comentario ajeno': 403, 'leer solicitud ajena': 404, 'reintentar solicitud ajena': 404}; A edita: 200",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "post": "ae5f8d71-023b-4c54-873b-48afb7b792af"
+      }
+    },
+    {
+      "id": "F-12",
+      "titulo": "Permisos de Storage y RLS directos",
+      "entrada": "JWT de B contra Supabase (sin pasar por WebFlux)",
+      "pasos": [
+        "B lee el original de A en Storage",
+        "B sube un archivo a la carpeta de A",
+        "B consulta processing_requests de A por PostgREST",
+        "B cambia el caption del post de A por PostgREST",
+        "A cambia su avatar_path directamente por PostgREST"
+      ],
+      "esperado": "Todo se rechaza o devuelve vacío; las rutas de Storage solo las escribe WebFlux",
+      "obtenido": "{'leer original ajeno': 400, 'subir a carpeta ajena': 400, 'listar solicitudes ajenas': '200 filas=0', 'editar post ajeno (PostgREST)': '200 filas=0', 'avatar_path directo (migración 202612020001)': 403}",
+      "resultado": "APROBADO",
+      "evidencia": {
+        "avatar_bloqueado": true
+      }
+    },
+    {
+      "id": "F-13",
+      "titulo": "Eliminar publicación propia",
+      "entrada": "Post de A",
+      "pasos": [
+        "A elimina su post",
+        "B consulta el feed"
+      ],
+      "esperado": "204 y el post ya no aparece",
+      "obtenido": "DELETE HTTP 204; ausente del feed=True",
+      "resultado": "APROBADO",
+      "evidencia": {}
+    }
+  ],
+  "requestIds": {
+    "filtros": [
+      "937b9a7a-b87e-4815-8f64-70ddc9e17f54",
+      "053a1457-e496-4d56-947d-922eb09c89f6",
+      "552006f1-db93-4af3-bd8d-3a87b1361832",
+      "70eba20f-e91a-4ebf-ab55-d1a479839d7a",
+      "41fab893-1770-451f-861e-f5e4aa4140fd",
+      "71f141d2-d5da-44ae-a4c4-960e87a9da08"
+    ],
+    "representativas": [
+      "c3e60242-263a-42bc-a51d-7bd84abfca7d",
+      "ba33140c-320c-422c-899c-e48e60030e1f",
+      "adc8dd87-45a5-4f07-a2fa-10bda58d732e",
+      "f1b3d6af-17c9-4d8d-a8c2-5ad37f7a0de1",
+      "5e565208-0771-487b-bbf5-0fb333d3c265",
+      "6a5a8092-583d-4d6e-a2b1-7b7c3469e099"
+    ],
+    "recuperacion": [
+      "94953afd-9e2f-4e22-82af-b4f84a74980f",
+      "569a70ce-6b67-4343-83ab-a21a57baa0e2",
+      "0e9ec055-57f5-4fb1-95d9-f2da7398ea87",
+      "1788d2f0-32f4-4fa4-a6dd-e77db8ae54e1"
+    ],
+    "aislamiento_A": [
+      "edc5770d-d29b-41f2-be59-e0e8a8ac83b6",
+      "684258c3-0be1-402a-8ecc-91201e54d810",
+      "d14b1a29-4de9-4ab9-92fe-1443efc06770"
+    ],
+    "aislamiento_B": [
+      "814d34f1-11df-49c8-9e5c-fe276f8cef23",
+      "d720a366-906d-4d31-86aa-e020014af474",
+      "a9782ffc-de2d-4dcd-a32e-7e8c09e0d7dc"
+    ],
+    "publicacion": [
+      "97c04ca4-ee07-493b-b634-fe0ee5ecebd4"
+    ]
+  }
+}

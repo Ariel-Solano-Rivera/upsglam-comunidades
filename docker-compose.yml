@@ -1,0 +1,67 @@
+name: upsglam
+
+services:
+  gpu-service:
+    build:
+      context: .
+      dockerfile: gpu-service/Dockerfile
+    image: upsglam/gpu-service:1.0.0-cuda13.2
+    gpus: all
+    environment:
+      GPU_INTERNAL_TOKEN: ${GPU_INTERNAL_TOKEN}
+      GPU_QUEUE_CAPACITY: ${GPU_QUEUE_CAPACITY:-8}
+      GPU_JOB_ROOT: /data/jobs
+      GPU_MAX_IMAGE_BYTES: ${MAX_IMAGE_BYTES:-10485760}
+      GPU_MAX_IMAGE_WIDTH: ${MAX_IMAGE_WIDTH:-4096}
+      GPU_MAX_IMAGE_HEIGHT: ${MAX_IMAGE_HEIGHT:-4096}
+      GPU_RESULT_TTL_SECONDS: ${GPU_RESULT_TTL_SECONDS:-3600}
+      NVIDIA_VISIBLE_DEVICES: ${NVIDIA_VISIBLE_DEVICES:-all}
+      NVIDIA_DRIVER_CAPABILITIES: compute,utility
+    volumes:
+      - gpu-jobs:/data/jobs
+    ports:
+      - "127.0.0.1:${GPU_PORT:-8000}:8000"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          python3 -c "import os,urllib.request;
+          r=urllib.request.Request('http://127.0.0.1:8000/ready',headers={'X-Internal-Token':os.environ['GPU_INTERNAL_TOKEN']});
+          urllib.request.urlopen(r,timeout=3)"
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      retries: 4
+    restart: unless-stopped
+    networks: [upsglam-internal]
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    image: upsglam/backend:1.0.0
+    environment:
+      SUPABASE_URL: ${SUPABASE_URL}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY}
+      SUPABASE_JWT_ISSUER: ${SUPABASE_JWT_ISSUER}
+      SUPABASE_JWT_AUDIENCE: ${SUPABASE_JWT_AUDIENCE:-authenticated}
+      GPU_SERVICE_BASE_URL: http://gpu-service:8000
+      GPU_INTERNAL_TOKEN: ${GPU_INTERNAL_TOKEN}
+      GPU_SERVICE_TIMEOUT: ${GPU_SERVICE_TIMEOUT:-PT30S}
+      MAX_IMAGE_BYTES: ${MAX_IMAGE_BYTES:-10485760}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost}
+      GUEST_PREVIEW_ENABLED: ${GUEST_PREVIEW_ENABLED:-false}
+    depends_on:
+      gpu-service:
+        condition: service_healthy
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    restart: unless-stopped
+    networks: [upsglam-internal]
+
+networks:
+  upsglam-internal:
+    driver: bridge
+
+volumes:
+  gpu-jobs:

@@ -1,0 +1,20 @@
+﻿{
+    "started_utc":  "2026-12-02T21:09:49.5633140Z",
+    "cpu":  "12th Gen Intel(R) Core(TM) i9-12900K",
+    "cpu_cores":  16,
+    "cpu_logical":  24,
+    "ram_gib":  31.7,
+    "os":  "Microsoft Windows 11 Pro 10.0.26200",
+    "gpu":  "NVIDIA GeForce RTX 3070, 596.36, 8192 MiB",
+    "docker":  "28.5.1",
+    "k6":  "k6 v2.4.0 (commit/dd9395906d, go1.27.3, linux/amd64)",
+    "base_url":  "http://host.docker.internal:8080",
+    "generator_location":  "Mismo equipo que el servidor (contenedor k6 -\u003e host.docker.internal -\u003e backend publicado en 8080)",
+    "supabase":  "Proyecto Supabase externo, acceso por Internet desde backend y k6",
+    "runs":  [
+                 "load_r1",
+                 "stress",
+                 "recovery",
+                 "load_r2"
+             ]
+}

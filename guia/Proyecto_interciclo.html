@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proyecto de interciclo - Computacion Paralela</title>
+</head>
+<body>
+<div id="proyecto-integrador-pa69" lang="es" style="max-width: 1100px; margin: 16px auto; padding: 24px; border: 1px solid #b6bfca; background: #fff; color: #18212c; font-family: Arial,Helvetica,sans-serif; font-size: 14px; line-height: 1.55; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;" tabindex="0" data-copy-protected="true">
+<p style="margin: 9px 0;"><strong>UNIVERSIDAD POLITÉCNICA SALESIANA</strong><br>Carrera de Computación · Computación Paralela · Período académico 69</p>
+<h1 style="font-size: 24px; line-height: 1.3; margin: 24px 0 10px; color: #172b4d;">Proyecto académico de interciclo</h1>
+<p style="margin: 9px 0;"><strong style="font-size: 20px;">UPSGlam · Plataforma móvil de imágenes con procesamiento paralelo en GPU</strong></p>
+<p style="margin: 9px 0;"><strong>Calificación:</strong> 20 puntos</p>
+<h2 style="font-size: 19px; line-height: 1.3; margin: 24px 0 10px; color: #172b4d;">Descripción general</h2>
+<p style="margin: 9px 0;">Desarrollar una plataforma social de imágenes que integre una aplicación móvil Flutter, servicios Java con Spring WebFlux, Supabase y procesamiento paralelo mediante PyCUDA. Los usuarios podrán cargar imágenes, aplicar filtros ejecutados en GPU y compartir los resultados mediante publicaciones, likes y comentarios.</p>
+<p style="margin: 9px 0;">El proyecto integra los conocimientos de CUDA C, PyCUDA y Docker trabajados en el período 69. Se podrán reutilizar componentes propios de las prácticas, adaptándolos al funcionamiento de la plataforma. La entrega deberá constituir un proyecto completo y funcional.</p>
+<p style="margin: 9px 0;">El componente central será el procesamiento paralelo. Se evaluarán su implementación, la integración del sistema, la corrección de sus resultados y su comportamiento frente a distintos tamaños de imagen y solicitudes simultáneas.</p>
+<h2 style="font-size: 19px; line-height: 1.3; margin: 24px 0 10px; color: #172b4d;">Objetivos</h2>
+<ul style="margin: 8px 0; padding-left: 24px;">
+<li style="margin: 6px 0;">Integrar kernels propios de procesamiento de imágenes en una aplicación móvil con servicios y persistencia.</li>
+<li style="margin: 6px 0;">Gestionar solicitudes de procesamiento GPU, recursos, resultados y errores dentro de un sistema con varios usuarios.</li>
+<li style="margin: 6px 0;">Desplegar los servicios de forma reproducible mediante contenedores.</li>
+<li style="margin: 6px 0;">Validar el funcionamiento y analizar la capacidad, estabilidad y tiempos de respuesta de la aplicación.</li>
+</ul>
+<h2 style="font-size: 19px; line-height: 1.3; margin: 24px 0 10px; color: #172b4d;">Actividades principales</h2>
+<h3 style="font-size: 16px; line-height: 1.3; margin: 24px 0 10px; color: #172b4d;">1. Procesamiento de imágenes con PyCUDA</h3>
+<ul style="margin: 8px 0; padding-left: 24px;">
+<li style="margin: 6px 0;">Implementar <strong>seis filtros o efectos mediante kernels propios ejecutados con PyCUDA</strong>: media, nitidez y laplaciano, más tres adicionales diferentes de los anteriores. Las variaciones de tamaño de una misma máscara no cuentan como filtros distintos.</li>
+<li style="margin: 6px 0;"><strong>Al menos uno de los tres adicionales deberá incorporar obligatoriamente la identidad de la UPS</strong>, mediante su logotipo, colores o una composición institucional reconocible. Contará entre los seis y deberá aplicar una transformación a la imagen, no limitarse a mostrar el logo en la interfaz.</li>
+<li style="margin: 6px 0;">El efecto institucional podrá combinar convolución, transformación de color y composición. Las operaciones que generan dicho efecto deberán ejecutarse en GPU mediante kernels propios; las bibliotecas podrán utilizarse para cargar el recurso gráfico.</li>
+<li style="margin: 6px 0;">Documentar para cada filtro o efecto su operación, parámetros, coeficientes cuando corresponda, resultado esperado y tratamiento de bordes. Identificar qué operaciones son convoluciones y cuáles son transformaciones o composiciones.</li>
+<li style="margin: 6px 0;">Explicar la distribución del trabajo entre bloques e hilos, los límites de acceso, los tipos numéricos, la gestión de memoria y las transferencias. Conservar las condiciones de las prácticas en los filtros reutilizados o justificar y validar cualquier modificación.</li>
+<li style="margin: 6px 0;">Las bibliotecas de imágenes podrán utilizarse para lectura, conversión y escritura, pero no sustituir los filtros o efectos GPU evaluados.</li>
+</ul>
+<h3 style="font-size: 16px; line-height: 1.3; margin: 24px 0 10px; color: #172b4d;">2. Servicio de procesamiento GPU</h3>
+<ul style="margin: 8px 0; padding-left: 24px;">
+<li style="margin: 6px 0;">Exponer un servicio REST en Python que reciba la imagen y los parámetros, ejecute el kernel correspondiente y permita recuperar el resultado.</li>
+<li style="margin: 6px 0;">Asignar un identificador a cada solicitud, registrar su estado y mantener separados sus datos y resultados. El procesamiento podrá responder directamente o utilizar identificadores de tarea con consulta posterior.</li>
+<li style="margin: 6px 0;">Registrar y enviar al backend, por procesamiento: filtro aplicado; ancho y alto de la imagen; dimensiones de bloque y grid; cantidad total de hilos lanzados, calculada con todas las dimensiones utilizadas; tiempo de ejecución del kernel o conjunto de kernels GPU, con unidades; y estado. Vincular las métricas con la solicitud y el usuario. En fallos anteriores al lanzamiento, marcar las métricas no disponibles sin inventar valores.</li>
+<li style="margin: 6px 0;">Validar formato real del archivo, dimensiones, tamaño y parámetros. Definir límites acordes con los recursos disponibles y devolver mensajes claros ante entradas inválidas.</li>
+<li style="margin: 6px 0;">Definir y documentar la política de atención de solicitudes simultáneas: ejecución concurrente, cola o rechazo controlado al alcanzar la capacidad establecida. Atender solicitudes concurrentes no implica necesariamente ejecutar kernels simultáneos; explicar el comportamiento real.</li>
+<li style="margin: 6px 0;">Gestionar contexto CUDA, memoria y errores de procesamiento. La falta de GPU deberá generar un diagnóstico claro; no sustituir silenciosamente PyCUDA por CPU.</li>
+</ul>
+<h3 style="font-size: 16px; line-height: 1.3; margin: 24px 0 10px; color: #172b4d;">3. Backend reactivo con Spring WebFlux y Supabase</h3>
+<ul style="margin: 8px 0; padding-left: 24px;">
+<li style="margin: 6px 0;">Desarrollar un <strong>backend integrador en Java con Spring WebFlux</strong> que coordine la aplicación móvil, Supabase y el servicio Python de procesamiento GPU. Una API Gateway independiente es opcional; el backend no deberá limitarse a exponer CRUD básico.</li>
+<li style="margin: 6px 0;">Utilizar <strong>Supabase Auth</strong> para registro, inicio y cierre de sesión, obtención del usuario autenticado y validación de su identidad en las operaciones protegidas. Relacionar cada usuario con su perfil en la base de datos.</li>
+<li style="margin: 6px 0;">Diseñar e implementar un <strong>modelo relacional en PostgreSQL de Supabase</strong> con perfiles de usuario, publicaciones, comentarios, likes, filtros disponibles, historial de procesamiento y métricas GPU. Definir claves, relaciones y restricciones de integridad. La autenticación y las contraseñas serán responsabilidad de Supabase Auth.</li>
+<li style="margin: 6px 0;">Implementar creación, consulta, actualización y eliminación de publicaciones propias; feed cronológico, likes y comentarios con actualización en tiempo real. Eliminar o modificar una publicación deberá respetar su propietario.</li>
+<li style="margin: 6px 0;">Consumir el servicio GPU desde el backend y mantener la correspondencia entre usuario, solicitud, imagen original, parámetros y resultado.</li>
+<li style="margin: 6px 0;">Persistir el historial y las métricas de cada solicitud de procesamiento. Permitir consultar el perfil y el historial del usuario autenticado, incluyendo sus imágenes originales, resultados, filtros y estados.</li>
+<li style="margin: 6px 0;">Aplicar principios de concurrencia y no bloqueo en WebFlux. Explicar cómo se integran las llamadas al servicio GPU y a Supabase, y cómo se tratan esperas, fallos y operaciones bloqueantes cuando existan.</li>
+<li style="margin: 6px 0;">Documentar endpoints REST, campos, respuestas y errores. No se exige implementar GraphQL además de REST.</li>
+</ul>
+<h3 style="font-size: 16px; line-height: 1.3; margin: 24px 0 10px; color: #172b4d;">4. Almacenamiento y distribución de imágenes</h3>
+<ul style="margin: 8px 0; padding-left: 24px;">
+<li style="margin: 6px 0;">Almacenar imágenes originales y procesadas en <strong>Supabase Storage</strong> y asociar sus referencias con las publicaciones y el historial de procesamiento en PostgreSQL.</li>
+<li style="margin: 6px 0;">Permitir que la aplicación móvil consulte y descargue las imágenes mediante URLs públicas o firmadas de Supabase Storage, según los permisos de cada recurso.</li>
+<li style="margin: 6px 0;">Configurar permisos coherentes con las publicaciones compartidas y los recursos privados de cada usuario. Evitar que un usuario sobrescriba o elimine imágenes ajenas.</li>
+<li style="margin: 6px 0;">Documentar el tratamiento de archivos temporales y resultados fallidos. No se exige una plataforma de hosting o una CDN adicional.</li>
+</ul>
+<h3 style="font-size: 16px; line-height: 1.3; margin: 24px 0 10px; color: #172b4d;">5. Aplicación móvil Flutter</h3>
+<p style="margin: 9px 0;"><strong>La aplicación móvil Flutter es obligatoria.</strong> Una aplicación web o la interfaz de prueba de una API no sustituyen este componente. Entregar una APK instalable para Android.</p>
+<ul style="margin: 8px 0; padding-left: 24px;">
+<li style="margin: 6px 0;">Registro, inicio y cierre de sesión.</li>
+<li style="margin: 6px 0;">Consulta y gestión básica del perfil de usuario y visualización de su historial de imágenes procesadas, con filtro, resultado y estado.</li>
+<li style="margin: 6px 0;">Carga de una imagen, selección de uno de los seis filtros o efectos y configuración de sus parámetros permitidos.</li>
+<li style="margin: 6px 0;">Visualización del estado de la solicitud, mensajes de error y prevención de envíos duplicados accidentales.</li>
+<li style="margin: 6px 0;">Visualización de la imagen original y del resultado, con opción de descarga o guardado.</li>
+<li style="margin: 6px 0;">Publicación del resultado, consulta del feed cronológico y gestión de publicaciones propias.</li>
+<li style="margin: 6px 0;">Likes y comentarios con actualización en tiempo real.</li>
+<li style="margin: 6px 0;">Configuración de la URL de la API para facilitar la ejecución en distintos entornos.</li>
+</ul>
+<h3 style="font-size: 16px; line-height: 1.3; margin: 24px 0 10px; color: #172b4d;">6. Integración y despliegue con Docker Compose</h3>
+<ul style="margin: 8px 0; padding-left: 24px;">
+<li style="margin: 6px 0;">Entregar Dockerfiles y un archivo <strong>Docker Compose</strong> que coordine los servicios propios, incluidos el backend WebFlux y el servicio PyCUDA. Configurar redes, puertos, dependencias y acceso a GPU. El backend deberá comunicarse con PyCUDA mediante el nombre del servicio en Docker Compose, sin usar localhost para esa comunicación entre contenedores.</li>
+<li style="margin: 6px 0;">Utilizar Supabase Auth, PostgreSQL y Storage como servicios externos. No se exige contenerizar Supabase ni ejecutar la app móvil dentro de Docker.</li>
+<li style="margin: 6px 0;">Documentar GPU, CPU, RAM, sistema operativo, controlador NVIDIA, herramientas CUDA, Python, PyCUDA, Java y Docker. Identificar las versiones y la configuración necesaria para exponer la GPU al contenedor.</li>
+<li style="margin: 6px 0;">Proporcionar un <strong>.env.example</strong> sin credenciales reales y un <strong>README.md</strong> con la configuración de Supabase, las variables de entorno de los servicios y los comandos para construir, ejecutar y probar la solución. Mantener los secretos de servidor fuera del código y de la APK.</li>
+<li style="margin: 6px 0;">Demostrar la plataforma desde un dispositivo móvil distinto al servidor, mediante red local o un entorno remoto accesible. El servidor deberá contar con una GPU NVIDIA compatible.</li>
+<li style="margin: 6px 0;">Verificar el despliegue desde el código y las instrucciones entregadas. No se exige mantener un servicio público permanente ni contratar infraestructura de pago.</li>
+</ul>
+<h2 style="font-size: 19px; line-height: 1.3; margin: 24px 0 10px; color: #172b4d;">Validación funcional</h2>
+<p style="margin: 9px 0;">Presentar pruebas con entradas, pasos, resultado esperado, resultado obtenido y evidencia. La aplicación deberá completar el flujo desde la autenticación hasta la publicación y consulta de la imagen procesada.</p>
+<div style="overflow-x: auto; margin: 14px 0;">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.45;" border="1" cellspacing="0" cellpadding="9">
+<thead>
+<tr>
+<th style="border: 1px solid #b6bfca; padding: 9px; text-align: left; background: #edf1f6; vertical-align: top;" scope="col">Prueba</th>
+<th style="border: 1px solid #b6bfca; padding: 9px; text-align: left; background: #edf1f6; vertical-align: top;" scope="col">Comprobación y evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border: 1px solid #b6bfca; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Filtros y efecto UPS</td>
+<td style="border: 1px solid #b6bfca; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Probar los seis con entradas pequeñas de resultado conocido y con imágenes representativas. Comparar valores antes del recorte para visualización cuando corresponda. Para la composición UPS, verificar también la región afectada y la regla de mezcla o transformación. No se exige implementar una versión CPU completa.</td>
+</tr>
+<tr>
+<td style="border: 1px solid #b6bfca; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Uso real de GPU</td>
+<td style="border: 1px solid #b6bfca; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Mostrar la ruta de ejecución y registros vinculados a solicitudes identificables que demuestren el lanzamiento de los kernels propios mediante PyCUDA. Una captura de la GPU disponible, por sí sola, no demuestra que la solicitud la utilice.</td>
+</tr>
+<tr>
+<td style="border: 1px solid #b6bfca; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Flujo completo</td>
+<td style="border: 1px solid #b6bfca; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Desde la APK: iniciar sesión, cargar, procesar, visualizar, guardar o descargar, publicar y consultar el resultado en el feed.</td>
+</tr>
+<tr>
+<td style="border: 1px solid #b6bfca; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Aislamiento</td>
+<td style="border: 1px solid #b6bfca; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Enviar imágenes distintas desde dos usuarios y comprobar que cada uno recibe su propio resultado, incluso con solicitudes simultáneas.</td>
+</tr>
+<tr>
+<td style="border: 1px solid #b6bfca; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Entradas inválidas</td>
+<td style="border: 1px solid #b6bfca; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Probar un archivo no válido, una imagen que supere los límites, un filtro desconocido y parámetros no permitidos. Verificar mensajes y continuidad del servicio.</td>
+</tr>
+<tr>
+<td style="border: 1px solid #b6bfca; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Acceso y funciones sociales</td>
+<td style="border: 1px solid #b6bfca; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Comprobar permisos sobre publicaciones e imágenes, así como funcionamiento y actualización de likes y comentarios entre dos sesiones.</td>
+</tr>
+<tr>
+<td style="border: 1px solid #b6bfca; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Historial, métricas y modelo relacional</td>
+<td style="border: 1px solid #b6bfca; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Comprobar que cada solicitud queda asociada al usuario, filtro e imágenes correctos; que persisten bloque, grid, hilos lanzados, tiempo GPU y estado; y que el usuario consulta su propio historial. Contrastar las métricas almacenadas con los registros del servicio.</td>
+</tr>
+<tr>
+<td style="border: 1px solid #b6bfca; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Recuperación</td>
+<td style="border: 1px solid #b6bfca; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Provocar una solicitud fallida y comprobar que posteriormente se atiende una solicitud válida. Registrar el error sin presentar el intento como exitoso.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 style="font-size: 19px; line-height: 1.3; margin: 24px 0 10px; color: #172b4d;">Pruebas automatizadas de carga, estrés y recuperación</h2>
+<p style="margin: 9px 0;">Utilizar <strong>Apache JMeter, k6 o una herramienta equivalente de pruebas de carga</strong> para evaluar la aplicación mediante los endpoints que consume la app móvil. El plan deberá generar solicitudes reales de procesamiento con PyCUDA, usuarios autenticados e imágenes y filtros definidos. JUnit podrá complementar la validación funcional, pero no sustituye el plan de carga requerido.</p>
+<p style="margin: 9px 0;">Medir el flujo desde el envío de la imagen hasta disponer del resultado completo. Si la API devuelve un identificador o una URL, incluir las consultas, la espera y la recuperación de la imagen final. Una respuesta que acepta una tarea no equivale a un procesamiento completado. Mantener las etapas reales de integración con WebFlux y Supabase y declarar el alcance medido.</p>
+<div style="overflow-x: auto; margin: 14px 0;">
+<table style="width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.45;" border="1" cellspacing="0" cellpadding="9">
+<thead>
+<tr>
+<th style="border: 1px solid #b6bfca; padding: 9px; vertical-align: top; overflow-wrap: anywhere; text-align: left; background: #edf1f6;" scope="col">Prueba</th>
+<th style="border: 1px solid #b6bfca; padding: 9px; vertical-align: top; overflow-wrap: anywhere; text-align: left; background: #edf1f6;" scope="col">Procedimiento</th>
+<th style="border: 1px solid #b6bfca; padding: 9px; vertical-align: top; overflow-wrap: anywhere; text-align: left; background: #edf1f6;" scope="col">Qué comprobar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="border: 1px solid #b6bfca; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Carga</td>
+<td style="border: 1px solid #b6bfca; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Ejecutar tres niveles crecientes de usuarios simultáneos, manteniendo cada nivel durante un intervalo definido y documentado.</td>
+<td style="border: 1px solid #b6bfca; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Tiempo de respuesta, procesamientos completados por segundo, errores, rechazos y comportamiento de la cola si existe.</td>
+</tr>
+<tr>
+<td style="border: 1px solid #b6bfca; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Estrés</td>
+<td style="border: 1px solid #b6bfca; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Incrementar progresivamente la carga hasta observar degradación significativa o alcanzar un límite documentado del entorno. Definir antes de la prueba las condiciones de finalización.</td>
+<td style="border: 1px solid #b6bfca; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Capacidad de atención, crecimiento de esperas y gestión de fallos. Distinguir límites de la aplicación, de Supabase y del equipo generador de carga cuando la evidencia lo permita.</td>
+</tr>
+<tr>
+<td style="border: 1px solid #b6bfca; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Recuperación</td>
+<td style="border: 1px solid #b6bfca; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Reducir la carga después del estrés y enviar nuevas solicitudes válidas, comparando con el escenario inicial.</td>
+<td style="border: 1px solid #b6bfca; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Que el sistema vuelva a atender correctamente, entregue a cada usuario su resultado y recupere un comportamiento estable.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 style="font-size: 16px; line-height: 1.3; margin: 24px 0 10px; color: #172b4d;">Condiciones de ejecución</h3>
+<ul style="margin: 8px 0; padding-left: 24px;">
+<li style="margin: 6px 0;">Definir un <strong>escenario representativo</strong> con imagen, resolución, filtro y parámetros fijos para estudiar el efecto de la carga. Justificar su selección. Los seis filtros y el efecto UPS deberán seguir verificándose en las pruebas funcionales; no se exige repetir el plan completo para cada filtro y resolución.</li>
+<li style="margin: 6px 0;">Documentar hardware, ubicación del generador de carga, condiciones de red, usuarios simultáneos, duración y progresión de cada etapa. Mantener las condiciones equivalentes entre ejecuciones.</li>
+<li style="margin: 6px 0;">Incluir calentamiento previo y separar sus resultados de las mediciones. Repetir el escenario principal de carga para comprobar la consistencia y comentar las diferencias observadas.</li>
+<li style="margin: 6px 0;">Registrar <strong>mediana y percentil 95 del tiempo de respuesta del procesamiento completo</strong>, procesamientos exitosos por segundo, cantidad o porcentaje de errores y rechazos. Indicar el número de solicitudes y la duración de la ventana medida.</li>
+<li style="margin: 6px 0;">Identificar qué estadísticas corresponden a procesamientos exitosos y cómo se contabilizan errores y rechazos. Si se usan varias llamadas HTTP por tarea, reportar por separado las métricas HTTP y las del procesamiento completo; no confundir peticiones de consulta con imágenes procesadas.</li>
+<li style="margin: 6px 0;">Verificar automáticamente la correspondencia entre solicitud, usuario y resultado, así como la recuperación de una imagen válida. Contrastar los resultados obtenidos bajo carga con un resultado previamente validado del mismo escenario.</li>
+<li style="margin: 6px 0;">Conservar en el historial las <strong>métricas GPU por solicitud</strong> ya requeridas y correlacionarlas con los resultados de la prueba mediante su identificador. Medir el tiempo GPU con eventos CUDA y sincronización. Utilizarlo para explicar si las demoras se deben al cálculo, las esperas o al resto del sistema, según la evidencia disponible.</li>
+<li style="margin: 6px 0;">Generar la carga mediante la API que utiliza la aplicación, sin omitir autenticación ni etapas del flujo evaluado. La demostración funcional deberá realizarse con la APK; no es necesario disponer de un teléfono por usuario simulado.</li>
+<li style="margin: 6px 0;">Finalizar el incremento de carga al alcanzar las condiciones definidas. No es obligatorio provocar una caída. Registrar límites, fallos, rechazos y ejecuciones incompletas, sin presentar estimaciones como mediciones ni tareas aceptadas como completadas.</li>
+</ul>
+<h3 style="font-size: 16px; line-height: 1.3; margin: 24px 0 10px; color: #172b4d;">Evidencias y análisis</h3>
+<p style="margin: 9px 0;">Entregar el plan de JMeter o script equivalente ejecutable, sus instrucciones y configuración, datos de prueba, resultados exportados en CSV o JSON e informes o gráficas. Identificar las etapas de carga, estrés y recuperación y conservar los registros necesarios para reproducir el análisis.</p>
+<ul style="margin: 8px 0; padding-left: 24px;">
+<li style="margin: 6px 0;">¿Cómo cambian los tiempos de respuesta, el percentil 95, los procesamientos exitosos por segundo y los errores al aumentar la carga?</li>
+<li style="margin: 6px 0;">¿Qué límite o degradación se observó y qué componente podría explicarlo? Sustentar la respuesta con registros y métricas, distinguiendo hipótesis de conclusiones verificadas.</li>
+<li style="margin: 6px 0;">¿Cómo se relaciona el tiempo GPU de cada solicitud con el tiempo completo y el comportamiento de las colas?</li>
+<li style="margin: 6px 0;">¿El servicio se recupera al reducir la carga y mantiene la correspondencia correcta entre usuarios, solicitudes y resultados?</li>
+<li style="margin: 6px 0;">¿Qué mejora concreta propondría el equipo y qué limitaciones del entorno condicionan las conclusiones?</li>
+</ul>
+<p style="margin: 9px 0;">Se evaluarán la validación funcional, la reproducibilidad de las pruebas automatizadas y la interpretación de capacidad, estabilidad, recuperación y cuellos de botella. <strong>No se exige alcanzar un número mínimo de usuarios o procesamientos por segundo, una latencia determinada ni una comparación CPU–GPU.</strong></p>
+<h2 style="font-size: 19px; line-height: 1.3; margin: 24px 0 10px; color: #172b4d;">Entregables</h2>
+<ul style="margin: 8px 0; padding-left: 24px;">
+<li style="margin: 6px 0;"><strong>Código fuente completo:</strong> aplicación Flutter, backend WebFlux, servicio Python, kernels propios y configuración de Supabase. Entregar mediante un repositorio accesible.</li>
+<li style="margin: 6px 0;"><strong>Despliegue:</strong> Dockerfiles, docker-compose.yml, dependencias con versiones, .env.example sin credenciales reales y README.md con arquitectura, configuración de Supabase, construcción, ejecución y pruebas.</li>
+<li style="margin: 6px 0;"><strong>Base de datos:</strong> diagrama del modelo relacional y script SQL o migraciones para reproducir las tablas, relaciones, restricciones y permisos de acceso definidos.</li>
+<li style="margin: 6px 0;"><strong>APK instalable:</strong> versión correspondiente al código entregado, con instrucciones para configurar la API e iniciar las pruebas.</li>
+<li style="margin: 6px 0;"><strong>Informe PDF:</strong> objetivo, arquitectura, modelo relacional, responsabilidades de los componentes, explicación de los filtros y efecto UPS, paralelización, entorno, pruebas funcionales, metodología y resultados de las pruebas de carga, estrés y recuperación, tablas, gráficas, análisis, limitaciones, conclusiones y contribuciones de cada integrante.</li>
+<li style="margin: 6px 0;"><strong>Evidencias y pruebas automatizadas:</strong> plan de JMeter o script equivalente, instrucciones de ejecución, datos y configuración de los escenarios, resultados exportados en CSV o JSON, informes o gráficas y registros de procesamiento GPU correlacionados por solicitud. Incluir las evidencias de validación funcional.</li>
+<li style="margin: 6px 0;"><strong>Presentación y demostración:</strong> diapositivas, recorrido funcional desde la app móvil y defensa con preguntas individuales. Subir al AVAC el informe, la presentación y la APK; incluir en el informe el acceso al código y a las evidencias.</li>
+</ul>
+<h2 style="font-size: 19px; line-height: 1.3; margin: 24px 0 10px; color: #172b4d;">Presentación, demostración y defensa</h2>
+<p style="margin: 9px 0;">Todos los integrantes deberán participar. La presentación explicará la arquitectura, la implementación GPU, los resultados de validación y los principales hallazgos de rendimiento. La demostración deberá incluir procesamiento real, el efecto institucional UPS y la interacción entre usuarios.</p>
+<p style="margin: 9px 0;">Durante la defensa, cada estudiante deberá explicar la distribución del trabajo en GPU, el flujo completo de una solicitud, la gestión de recursos y errores y la interpretación de las mediciones. El docente podrá solicitar la explicación de código, registros o decisiones de diseño. También deberá explicar el escenario automatizado, las métricas obtenidas, el límite observado y las evidencias que sustentan la identificación de cuellos de botella.</p>
+<p style="margin: 9px 0;"><strong>Valoración individual:</strong> la presentación, demostración y defensa tendrán una sola nota de 5 puntos. Las preguntas individuales comprobarán el dominio de cada integrante. Cuando corresponda, se aplicará al estudiante la penalización prevista en los lineamientos del curso, como en las prácticas; no se asignará un puntaje independiente a la defensa ni se trasladará automáticamente la penalización a los demás integrantes.</p>
+<h2 style="font-size: 19px; line-height: 1.3; margin: 24px 0 10px; color: #172b4d;">Rúbrica de evaluación · 20 puntos</h2>
+<p style="margin: 9px 0;">Cada criterio se califica dentro del intervalo del nivel de desempeño demostrado. Los porcentajes se aplican al máximo indicado en cada fila; la ausencia de evidencia corresponde a 0 puntos. Se asignará el valor dentro del intervalo según el grado de cumplimiento y el impacto de las omisiones.</p>
+<div style="overflow-x: auto; margin: 14px 0;">
+<table style="width: 100%; min-width: 1050px; table-layout: fixed; border-collapse: collapse; font-size: 12px; line-height: 1.45;" border="1" cellspacing="0" cellpadding="9" aria-label="Rúbrica de evaluación del proyecto integrador">
+<thead>
+<tr>
+<th style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere; text-align: left; background: #edf1f6; width: 15%;" scope="col">Criterio</th>
+<th style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere; text-align: left; background: #edf1f6; width: 17%;" scope="col">90 % – 100 %</th>
+<th style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere; text-align: left; background: #edf1f6; width: 17%;" scope="col">75 % – 89 %</th>
+<th style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere; text-align: left; background: #edf1f6; width: 17%;" scope="col">60 % – 74 %</th>
+<th style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere; text-align: left; background: #edf1f6; width: 17%;" scope="col">45 % – 59 %</th>
+<th style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere; text-align: left; background: #edf1f6; width: 17%;" scope="col">0 % – 44 %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere; text-align: left; background: #f7f8fa;" scope="row">1. Procesamiento paralelo con PyCUDA (5 pts)</th>
+<td style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Seis filtros o efectos propios correctos, incluido el institucional UPS. Uso real de GPU demostrado; bloques, grid, límites, tipos, memoria y transferencias correctamente implementados y explicados.</td>
+<td style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Los seis filtros o efectos funcionan, incluido el institucional UPS, con deficiencias menores en el tratamiento de casos límite, la gestión de recursos o la documentación de la paralelización.</td>
+<td style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Procesamiento GPU verificable, pero algunos filtros o el efecto UPS están incompletos o presentan errores. Explicación parcial de la distribución y de los recursos.</td>
+<td style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Pocos filtros funcionan o existen errores importantes en indexación, memoria o resultados. Integración GPU y explicación técnica insuficientes.</td>
+<td style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Procesamiento ausente, no verificable o mayormente incorrecto; no se demuestra ejecución de kernels propios en GPU.</td>
+</tr>
+<tr>
+<th style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere; text-align: left; background: #f7f8fa;" scope="row">2. Validación y análisis de rendimiento (4 pts)</th>
+<td style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Pruebas funcionales y de corrección completas. Plan automatizado de carga, estrés y recuperación reproducible; duración, usuarios y condiciones documentados. Mediana, percentil 95, procesamientos exitosos por segundo y errores correctamente interpretados. Resultados exportados y métricas GPU sustentan las conclusiones.</td>
+<td style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Validación funcional y escenarios automatizados suficientes, con omisiones menores en configuración, exportaciones o análisis. Las métricas permiten explicar el comportamiento general y la recuperación.</td>
+<td style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Validación y pruebas automatizadas parciales; falta un escenario o evidencia relevante. Se confunden algunas métricas HTTP con procesamientos completos o el análisis de límites y recuperación es superficial.</td>
+<td style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Pruebas escasas o plan de carga poco reproducible. Faltan condiciones, verificaciones de resultados o métricas esenciales. Conclusiones con poco respaldo y recuperación insuficientemente comprobada.</td>
+<td style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">No se presentan pruebas automatizadas ni evidencias útiles, o los resultados no permiten verificar el funcionamiento y comportamiento bajo carga declarado.</td>
+</tr>
+<tr>
+<th style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere; text-align: left; background: #f7f8fa;" scope="row">3. Integración funcional (4 pts)</th>
+<td style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">APK Flutter, WebFlux, PyCUDA y Supabase integrados. Autenticación, perfil, publicaciones, feed, likes y comentarios en tiempo real funcionales. Modelo relacional, Storage, historial y métricas GPU coherentes; permisos y errores gestionados.</td>
+<td style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Flujo principal completo y tecnologías integradas. Deficiencias menores en funciones sociales, perfil, historial, métricas o gestión de errores, sin comprometer el uso general.</td>
+<td style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Flujo de carga y procesamiento funcional, pero varias funciones sociales o la persistencia de historial y métricas están incompletas. Modelo relacional o permisos con omisiones relevantes.</td>
+<td style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Componentes parcialmente conectados; el flujo completo falla con frecuencia. Autenticación, persistencia o funciones sociales presentan errores importantes.</td>
+<td style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">No existe una aplicación integrada verificable o faltan componentes centrales que impiden completar el procesamiento y publicación desde la app móvil.</td>
+</tr>
+<tr>
+<th style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere; text-align: left; background: #f7f8fa;" scope="row">4. Despliegue y reproducibilidad (2 pts)</th>
+<td style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Docker Compose levanta los servicios con GPU y comunicación por nombre de servicio. README, .env.example, dependencias, diagrama y SQL o migraciones permiten reproducir. Acceso desde otro dispositivo demostrado.</td>
+<td style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Despliegue y acceso remoto al servidor funcionales, con omisiones menores en instrucciones, configuración o recursos de reproducción.</td>
+<td style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Contenedores ejecutables, pero el despliegue exige pasos no documentados o correcciones manuales. Evidencia de reproducción o configuración de datos incompleta.</td>
+<td style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Contenerización parcial o errores importantes de red, GPU o configuración. Las instrucciones no permiten reproducir una parte sustancial de la solución.</td>
+<td style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">No se demuestra despliegue contenerizado funcional con GPU ni se aportan instrucciones y recursos suficientes para ejecutarlo.</td>
+</tr>
+<tr>
+<th style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere; text-align: left; background: #f7f8fa;" scope="row">5. Presentación, demostración y defensa (5 pts)</th>
+<td style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Presentación clara y organizada, con demostración completa desde la APK, efecto UPS e interacción entre usuarios. El equipo sustenta la arquitectura, el procesamiento paralelo y los resultados mediante código y evidencias.</td>
+<td style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Presentación, demostración y sustentación adecuadas. El flujo principal y el efecto UPS funcionan; hay imprecisiones menores en la comunicación, en alguna respuesta o en las evidencias.</td>
+<td style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Presentación y demostración parciales. Se comprende el flujo general, pero faltan funciones por demostrar y la explicación del procesamiento paralelo o de los resultados es incompleta.</td>
+<td style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">Presentación desorganizada, demostración con fallos importantes y sustentación insuficiente del código, del uso de GPU o de los resultados.</td>
+<td style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere;">No se realiza una presentación y defensa verificable, o la demostración y sustentación aportan evidencia insuficiente del funcionamiento y dominio de la solución.</td>
+</tr>
+<tr>
+<th style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere; text-align: left;" scope="row">TOTAL: 20 puntos</th>
+<td style="border: 1px solid #555; padding: 9px; vertical-align: top; overflow-wrap: anywhere;" colspan="5">La rúbrica establece una nota base del equipo sobre 20 puntos. Presentación, demostración y defensa constituyen un único criterio de 5 puntos. Las penalizaciones individuales se aplicarán conforme a los lineamientos del curso, sin asignar una nota independiente a la defensa individual.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 9px 0;"><strong>Docente:</strong> Ing. Gabriel A. León Paredes, PhD.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+﻿# EV-FL-01 — flutter analyze y flutter test
+# Fecha: 2026-12-02T16:52:11.1867797-05:00
+
+Flutter 3.50.1 • channel stable • https://github.com/flutter/flutter.git
+
+## flutter analyze (solo errores/warnings; los 'info' son deprecaciones de Flutter 3.50)
+flutter : 26 issues found. (ran in 1.4s)
+    + CategoryInfo          : NotSpecified: (26 issues found. (ran in 1.4s):String) [], RemoteException
+
+## flutter test
+00:00 +0: loading test/community_management_test.dart
+00:00 +0: test/community_management_test.dart: crear un grupo envía los datos y reconoce a quien lo creó
+00:00 +1: test/community_management_test.dart: un miembro común no administra
+00:00 +2: test/community_management_test.dart: buscar personas codifica el texto y lee el resultado
+00:00 +3: test/community_management_test.dart: sin conexión se muestra un mensaje que se puede resolver
+00:00 +4: test/community_management_test.dart: quien administra no sale del grupo con un toque
+00:00 +5: test/community_management_test.dart: quien administra no sale del grupo con un toque
+00:00 +6: test/community_management_test.dart: quien administra no sale del grupo con un toque
+00:00 +7: test/community_management_test.dart: quien administra no sale del grupo con un toque
+00:00 +8: test/community_management_test.dart: quien administra no sale del grupo con un toque
+00:00 +9: test/community_management_test.dart: quien administra no sale del grupo con un toque
+00:00 +10: test/community_management_test.dart: quien administra no sale del grupo con un toque
+00:00 +11: test/community_management_test.dart: quien administra no sale del grupo con un toque
+00:00 +12: test/community_management_test.dart: quien administra no sale del grupo con un toque
+00:00 +13: test/filter_editor_test.dart: elige filtro y ajusta su intensidad
+00:00 +14: test/widget_test.dart: muestra la identidad y permite abrir el acceso
+00:00 +15: test/widget_test.dart: el teclado se descuenta una sola vez al explorar
+00:01 +16: All tests passed!
