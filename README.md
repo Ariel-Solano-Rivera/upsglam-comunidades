@@ -17,14 +17,16 @@ Paralela, UPS, período 69.
 | APK y tiempo real (2026-12-03) | Flujo completo, guardado en galería y Realtime con dos sesiones en el emulador ([`docs/evidence/apk/`](docs/evidence/apk/README.md)) |
 | Regresión 2026-12-04 | Flutter 16/16; backend JUnit 31/31 (verificación previa del mismo código); GPU CUDA 68/68; E2E 29/29; APK release recompilada y firma verificada ([evidencia](docs/evidence/apk-2026-12-04.md)); análisis Flutter con 26 avisos informativos de deprecación |
 
+Repositorio público: [Ariel-Solano-Rivera/upsglam-comunidades](https://github.com/Ariel-Solano-Rivera/upsglam-comunidades), revisión del código `38de8c41429405c0583519da06b8aae3efcc0b88`.
+
 El [informe PDF](docs/report/GuillenJ_SolanoA_Informe_UPSGlam.pdf) y la
 [presentación PDF](<docs/presentation/UPSGlam — Presentación del proyecto.pdf>)
 se pueden consultar aquí y también se entregan por AVAC. Las fotografías originales del teléfono
 permanecen en el equipo local y están excluidas de Git. Las fotos muestran el editor,
 el resultado GPU y una publicación en otro teléfono, aunque no registran la IP. El APK
 release fue recompilado el 2026-12-04; falta comprobar manualmente esta versión y
-entregar los archivos finales. El PDF del informe aún requiere firmas y URL/commit del
-repositorio. Los resultados técnicos verificables permanecen en
+entregar los archivos finales. El PDF del informe ya contiene la URL y el commit del
+código en la copia local; faltan las firmas y publicar esta actualización. Los resultados técnicos verificables permanecen en
 `docs/evidence/` y `load-tests/results/`.
 
 ## Documentación

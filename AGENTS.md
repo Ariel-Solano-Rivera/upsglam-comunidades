@@ -72,7 +72,7 @@ Nunca cambiar `[ ]` o `[~]` a `[x]` sin evidencia reproducible.
 - `[x]` Docker Compose con GPU y Supabase real verificado de extremo a extremo.
 - `[x]` Validación E2E automatizada (29/29) y plan k6 de carga, estrés y recuperación ejecutado.
 - `[~]` Informe PDF en el formato oficial de `formato_informe/` con capturas de la APK y contribuciones (`docs/report/`);
-  faltan URL/commit del repositorio y la entrega.
+  URL y commit registrados; faltan las firmas y la entrega en AVAC.
 
 ## Reglas técnicas innegociables de la guía
 
@@ -273,19 +273,19 @@ Cada caso debe registrar entrada, pasos, resultado esperado, resultado obtenido 
 
 ### J. Entregables finales
 
-- `[~]` Código local completo; falta publicar/verificar el repositorio accesible.
+- `[x]` Código publicado en `https://github.com/Ariel-Solano-Rivera/upsglam-comunidades` (rama `main`, commit `38de8c41429405c0583519da06b8aae3efcc0b88`, verificado contra `origin/main` el 2026-12-04).
 - `[x]` Dockerfiles y Docker Compose.
 - `[x]` Dependencias con versiones y `.env.example`.
 - `[x]` README final reproducible.
 - `[x]` Diagrama relacional y SQL/migraciones.
 - `[~]` APK release reconstruida con el ajuste de `RemoteImage`; falta comprobación manual del nuevo artefacto y subida al AVAC.
-- `[~]` Informe en el formato oficial (`formato_informe/`) con resultados, capturas y contribuciones (`docs/report/GuillenJ_SolanoA_Informe_UPSGlam.pdf`); falta la URL/commit del repositorio.
+- `[~]` Informe en el formato oficial (`formato_informe/`) con resultados, capturas y contribuciones (`docs/report/GuillenJ_SolanoA_Informe_UPSGlam.pdf`); URL y commit registrados localmente; faltan firmas, nuevo commit/push del PDF y entrega en AVAC.
 - `[x]` Plan/script de carga ejecutable y dato fijo de prueba documentado.
 - `[x]` Resultados CSV/JSON, informes, gráficas y logs correlacionados (`load-tests/results/20261202-160949/`).
 - `[x]` Evidencias automáticas y capturas de la APK (`docs/evidence/`, `docs/evidence/apk/`).
 - `[x]` Guion y presentación de 17 diapositivas en PDF guardados en `docs/presentation/`.
 - `[~]` Demostración desde APK con efecto UPS e interacción entre usuarios: recorrido registrado en el emulador; falta la demostración en vivo.
-- `[~]` Sección de acceso preparada en el informe; faltan URL/commit definitivos.
+- `[~]` Sección de acceso del informe con URL y commit del código; falta publicar el PDF actualizado y firmarlo.
 - `[ ]` Informe, presentación y APK subidos al AVAC.
 - `[x]` Contribuciones con reparto equitativo pedido por el equipo (`docs/report/CONTRIBUCIONES.md`); corregir si el reparto real difiere.
 

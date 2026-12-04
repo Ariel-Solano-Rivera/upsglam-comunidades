@@ -17,7 +17,7 @@ Cada evidencia se puede relacionar con el código, la configuración, la solicit
 | EV-APK-02 | [APK release reconstruida tras limpieza de dependencias](apk-2026-12-04.md) | Compilada y firma verificada; recorrido manual pendiente |
 | EV-APK-01 | [Flujo completo en la APK con capturas](apk/README.md) (sesión → carga → proceso → guardado → publicación → feed) | Verificado 2026-12-03 en emulador |
 | EV-RT-01 | [Likes, comentarios, publicación nueva y aviso en tiempo real](apk/README.md) (APK + segunda sesión por API) | Verificado 2026-12-03 en emulador |
-| EV-REP-01 | [Informe UPS en PDF](../report/GuillenJ_SolanoA_Informe_UPSGlam.pdf) (también se entrega por AVAC; fuentes y DOCX locales) | Generado 2026-12-04; faltan firmas y URL/commit |
+| EV-REP-01 | [Informe UPS en PDF](../report/GuillenJ_SolanoA_Informe_UPSGlam.pdf) (también se entrega por AVAC; fuentes y DOCX locales) | Actualizado 2026-12-04 con URL y commit del código; faltan firmas, publicación de esta revisión y entrega en AVAC |
 | EV-DEV-01 | Uso en teléfono físico: editor, resultado GPU y feed (`fotos_celular/` excluido de Git; entrega AVAC) | Fotografías 2026-12-04; IP y transporte sin registrar |
 
 Para los casos manuales use [PLANTILLA_VALIDACION.md](PLANTILLA_VALIDACION.md): entrada,

@@ -3,8 +3,8 @@
 | Campo | Valor |
 |---|---|
 | Documento | SDD-001 |
-| Versión | 0.9.8 |
-| Estado | Integración E2E repetida el 2026-12-04 contra Supabase real y RTX 3070 (29/29); PDF del informe y presentación preparados para Git; informe con firmas y URL/commit pendientes; uso en teléfono físico fotografiado sin registro de IP; APK recompilada sin recorrido manual; falta entrega |
+| Versión | 0.9.9 |
+| Estado | Integración E2E repetida el 2026-12-04 contra Supabase real y RTX 3070 (29/29); código y PDF iniciales publicados en GitHub; informe local actualizado con URL/commit, firmas y publicación de esta revisión pendientes; uso en teléfono físico fotografiado sin registro de IP; APK recompilada sin recorrido manual; falta entrega en AVAC |
 | Última actualización | 2026-12-04 |
 | Proyecto | UPSGlam · Plataforma móvil de imágenes con procesamiento paralelo en GPU |
 | Fuente de requisitos | `guia/Proyecto_interciclo.html` |
@@ -77,8 +77,9 @@ UPSGlam permite que usuarios autenticados se unan a comunidades, carguen imágen
 - Firma real JPEG/PNG/WEBP antes de Storage, despacho fallido persistido y reintento con
   un nuevo `requestId`.
 - Gestión móvil de publicaciones propias, estado real del like y perfil dinámico.
-- Arquitectura y plan/plantilla de validación preparados para Git; PDF de entrega del
-  informe y presentación habilitados para incorporarse tras completar el informe. Las
+- Arquitectura y plan/plantilla de validación publicados en GitHub; PDF iniciales del
+  informe y presentación incluidos. La actualización del informe con URL y commit
+  está preparada localmente y pendiente de publicación. Las
   fuentes editables, figuras intermedias, fotografías originales y plantilla docente
   conservadas solo en la copia local/AVAC.
 - Informe final en el formato oficial de `formato_informe/` (GUIA-PRL-001): `docs/report/GuillenJ_SolanoA_Informe_UPSGlam.docx`
@@ -86,6 +87,10 @@ UPSGlam permite que usuarios autenticados se unan a comunidades, carguen imágen
   `docs/report/generar_informe.py` y `docs/report/exportar_pdf.ps1`. La figura de filtros usa
   salidas reales de la RTX 3070 (`POST /previews`, 2026-12-03, `requestId` en
   `docs/report/figuras/filtros/filtros_meta.json`).
+- Repositorio `https://github.com/Ariel-Solano-Rivera/upsglam-comunidades`, rama `main`;
+  código publicado en `38de8c41429405c0583519da06b8aae3efcc0b88` (confirmado en
+  `origin/main` el 2026-12-04). El PDF local actualizado tiene 21 páginas y contiene
+  esa URL y revisión; sus dos firmas siguen vacías.
 
 ### 2.2 Simulado
 
@@ -97,7 +102,7 @@ UPSGlam permite que usuarios autenticados se unan a comunidades, carguen imágen
 - Registrar IP/ruta de red y comprobación de conectividad del teléfono físico; hay fotos del uso del 2026-12-04.
 - Instalar y recorrer manualmente la APK release recompilada el 2026-12-04.
 - Firmar la APK release con una clave propia (`android/key.properties`) si el curso lo exige.
-- Registrar la URL del repositorio y el commit en el informe (`generar_informe.py --repo --commit`).
+- Incorporar las firmas de ambos estudiantes al informe y publicar el PDF actualizado.
 - Subir informe, presentación PDF y APK al AVAC.
 
 ## 3. Alcance
@@ -819,7 +824,7 @@ hilos = producto de bloque y grid y 404 para otro usuario (aislamiento).
 | R-FUNC-01 | Flujo completo y casos inválidos | Sección 20 | 29/29 E2E repetidos y aprobados el 2026-12-04 (`docs/evidence/e2e/`) |
 | R-PERF-01 | Carga, estrés y recuperación | Sección 21 | Ejecutado y analizado: 4 970 tareas, límite en la cola GPU a 128 VU (`load-tests/results/20261202-160949/`) |
 | R-COM-01 | Comunidades y membresías | Secciones 8–9 | Flutter/backend/RLS conectados; validación privada pendiente |
-| R-DEL-01 | Informe y presentación visibles al docente | Sección 23 | PDF de 21 y 17 páginas preparados para Git; informe aún requiere firmas y URL/commit definitivos |
+| R-DEL-01 | Informe y presentación visibles al docente | Sección 23 | PDF iniciales de 21 y 17 páginas publicados en GitHub; PDF local del informe actualizado con URL y commit del código; faltan firmas, publicar esta revisión y subir entregables al AVAC |
 
 ## 23. Plan de implementación
 
@@ -860,7 +865,7 @@ hilos = producto de bloque y grid y 404 para otro usuario (aislamiento).
 ### Fase 5 — Entrega
 
 - `[~]` APK release recompilada el 2026-12-04 con `RemoteImage`, dependencias depuradas y valores públicos de `.env` (SHA-256 `0f74bc3cbadad39c5aef95fd5ddefaf9d2d9ade5d6313d598d8f58ba2916da22`); falta recorrido manual de esta versión.
-- `[~]` Informe en el formato oficial de `formato_informe/` (GUIA-PRL-001) con resultados y capturas de la APK: PDF habilitado para Git; DOCX local. Faltan firmas y URL/commit antes de publicarlo.
+- `[~]` Informe en el formato oficial de `formato_informe/` (GUIA-PRL-001) con resultados y capturas de la APK: PDF inicial publicado en Git; DOCX local. URL y commit del código incorporados en la revisión local de 21 páginas; faltan firmas y publicar el PDF actualizado.
 - `[x]` Presentación de 17 diapositivas en PDF preparada para Git en `docs/presentation/`; falta subida al AVAC.
 - `[~]` Uso en teléfono físico documentado con cuatro fotografías; falta registrar ruta de red y correlación del trabajo en logs.
 - `[ ]` Ensayo de demostración y defensa.
@@ -921,3 +926,4 @@ usuarios en Supabase.
 | 0.9.6 | 2026-12-04 | Limpia publicación y compilación: conserva la consigna académica en un HTML independiente sin metadatos de sesión AVAC (exportación original solo local e ignorada), retira `cupertino_icons`, `path_provider`, el favicon sin uso y evidencias históricas sustituidas. El Dockerfile GPU copia `tests/` solo a la etapa de prueba y `.dockerignore` excluye entregables/resultados. Verificación: Flutter 16/16, análisis con 26 infos y sin errores, GPU 68/68, Compose reconstruido y sano, E2E 29/29 con siete migraciones; APK release recompilada con firma v2, hash actualizado. Backend reconstruido desde caché de la versión con 31/31 JUnit; recorrido manual de la nueva APK pendiente. |
 | 0.9.7 | 2026-12-04 | Habilita en Git solo los PDF de entrega del informe (21 páginas) y la presentación (17 páginas); conserva fuera el DOCX, fuentes, figuras intermedias, plantilla y fotos originales. README e índice de evidencias enlazan los PDF. El informe local todavía muestra URL/commit pendientes y firmas vacías; debe actualizarse antes de publicarlo. |
 | 0.9.8 | 2026-12-04 | Al preparar la nueva carpeta Git se detectó que `android/.gitignore` excluía los tres archivos del Gradle Wrapper. Se incluyen para compilar Android desde un clon limpio y se fijan finales de línea en `.gitattributes`. Se recuperan en la carpeta local `.env`, cuentas de prueba y entregables auxiliares desde el proyecto original; permanecen ignorados por Git salvo los PDF de entrega, aún pendientes de firmas y URL/commit. |
+| 0.9.9 | 2026-12-04 | Confirma publicación de `main` en GitHub en `38de8c41429405c0583519da06b8aae3efcc0b88` y ambos PDF iniciales. Regenera el informe local con URL y commit del código; conserva 21 páginas mediante una redacción más breve en la sección de acceso. Verifica que las dos firmas siguen vacías. La revisión local del PDF aún requiere publicación, firmas y entrega en AVAC. |
